@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+</head>
+<style>
+    .container{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+
+    }
+    .container button{
+        margin-top:10px;
+    }
+    ul li{
+        list-style: none;
+        background-color: red;
+        background: none;
+        padding: 10px 100px;
+
+
+    }
+    ul li{
+        margin-right: 50px;
+    }
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        display: flex;
+        justify-content: center;
+        margin-top: 50px;
+    }
+
+    .container {
+        background: white;
+        padding: 20px;
+        width: 350px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+        text-align: center;
+    }
+
+    input {
+        width: 70%;
+        padding: 8px;
+    }
+
+    #btn {
+        padding: 8px 12px;
+        cursor: pointer;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+        margin-top: 20px;
+    }
+
+    .todo-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #eee;
+        padding: 8px;
+        margin-bottom: 10px;
+        border-radius: 5px;
+    }
+
+    .todo-text {
+        flex: 1;
+    }
+
+    .delete-btn {
+        background: red;
+        color: white;
+        border: none;
+        margin-left: 5px;
+        cursor: pointer;
+    }
+
+    .edit-btn {
+        background: orange;
+        color: white;
+        border: none;
+        margin-left: 5px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        opacity: 0.8;
+    }
+
+
+
+</style>
+<body>
+    <div class="container">
+    <h1>Todo List</h1>
+    <input type="text" id="text" placeholder="Ekleyiniz">
+    <button id="btn">Ekle</button>
+    <ul id="todoList"><li></li></ul>
+    </div>
+
+</body>
+<script>
+    let list=[];
+    const btn=document.getElementById('btn');
+    const text = document.getElementById('text');
+    const todoList= document.getElementById('todoList');
+    btn.addEventListener('click',()=>{
+        if(text.value.trim()==''){
+            alert("bu alan bos kalamaz")
+            return;
+        }
+        list.push(text.value);
+        localStorage.getItem("eleman", JSON.stringify(list));
+        text.value='';
+
+        render();
+    })
+    function render(){
+        todoList.innerText="";
+        for(let i=0;i<list.length;i++){
+            const li = document.createElement('li');
+            const deleteBtn=document.createElement('button');
+            const editBtn=document.createElement('button');
+            const span=document.createElement('span');
+            span.innerText= list[i];
+            deleteBtn.innerText="sil";
+            editBtn.innerText="edit";
+
+
+
+            deleteBtn.addEventListener('click',()=>{
+                list.splice(i,1);
+                render();
+            });
+            editBtn.addEventListener('click',()=>{
+                const yenideger = prompt('yeni değer giriniz');
+                if(yenideger){
+                    list[i] = yenideger;
+                    render();
+                }
+            })
+            li.appendChild(span);
+            li.appendChild(deleteBtn);
+            li.appendChild(editBtn);
+            todoList.appendChild(li);
+
+
+        }
+    }
+
+
+
+
+
+
+        li.classList.add("todo-item");
+        deleteBtn.classList.add("delete-btn");
+        editBtn.classList.add("edit-btn");
+        span.classList.add("todo-text");
+
+
+    const meyveler = ["elma", "armut","karpuz"];
+    for(let i=0;i<meyveler.length;i++){
+        console.log(meyveler[i]);
+    }
+
+
+
+
+
+
+
+
+</script>
+</html>

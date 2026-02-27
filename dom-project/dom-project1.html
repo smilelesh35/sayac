@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="dom-project1.css">
+</head>
+<body>
+    <h1>Birşey ekle</h1>
+    <input id="text" type="text" placeholder="Mesaj Giriniz">
+    <button onclick="addItem()" id="btn">Ekle</button>
+    <ul id="list">
+    </ul>
+
+</body>
+    <script>
+        let list =[];
+        const text = document.getElementById("text");
+        const todoList = document.getElementById("list");
+        btn.addEventListener('click', () => {
+            if (text.value.trim() ==="") {
+                alert("burası boş kalamaz")
+                return;
+            }
+
+            list.push(text.value);
+            localStorage.setItem("eleman", JSON.stringify(list));
+            render()
+            text.value = "";
+
+        })
+        function render(){
+            todoList.innerHTML = "";
+            for(let i=0;i<list.length;i++){
+                const li=document.createElement("li");
+                const span=document.createElement("span");
+                const deleteBtn=document.createElement('button');
+                const editBtn=document.createElement('button');
+                span.innerText= list[i];
+                deleteBtn.innerText="sil";
+                editBtn.innerText="edit";
+                deleteBtn.addEventListener("click",()=>{
+
+                    list.splice(i,1);
+                    render();
+                })
+                editBtn.addEventListener("click",()=>{
+                    const yenideger = prompt()
+                    if (yenideger){
+                       list[i]= yenideger;
+                       render();
+                    }
+                })
+
+
+
+
+                li.appendChild(span);
+                li.appendChild(deleteBtn);
+                li.appendChild(editBtn);
+                todoList.appendChild(li);
+                li.style.padding = "10px";
+
+            }
+
+
+
+        };
+    </script>
+</html>
+
+
+
+

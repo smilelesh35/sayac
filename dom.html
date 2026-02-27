@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="dom.css">
+</head>
+<body>
+    <div class="container">
+        <h1>To Do List</h1>
+        <div>
+            <input type="text" id="inputText">
+            <input type="submit" id="addTodo" value="Add">
+            <input type="submit" id="clearTodo" value="Clear">
+        </div>
+        <div class="to-dos" id="todoContainer">
+
+        </div>
+    </div>
+    <script>
+        let addTodoButton = document.getElementById('addTodo');
+        let todoContainer = document.getElementById('todoContainer');
+        let inputText = document.getElementById('inputText');
+        let clearTodo = document.getElementById('clearTodo');
+        addTodoButton.addEventListener('click', function () {
+           let paragraph= document.createElement('p');
+           todoContainer.appendChild(paragraph);
+           paragraph.innerHTML = inputText.value;
+           inputText.value = '';
+           paragraph.addEventListener('click', function () {
+               paragraph.style.textDecoration = 'line-through';
+           });
+            paragraph.addEventListener('dblclick', function () {
+                todoContainer.removeChild(paragraph);
+            });
+            clearTodo.addEventListener('click', function () {
+                paragraph.remove();
+            });
+        });
+
+    </script>
+</body>
+</html>

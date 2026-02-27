@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <title>Document</title>
+</head>
+<style>
+    @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans&display=swap");
+    @import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css");
+.navbar{
+    display: flex;
+    justify-content: space-between;
+    height: 120px;
+    width: 80%;
+    margin-left: 10%;
+}
+.menu ,.icons{
+    display: flex;
+    font-size: 25px;
+    flex-direction: row;
+    list-style: none;
+    gap: 16px;
+    color: gray;
+    cursor: pointer;
+}
+.menu .active{
+    color: black;
+    font-weight: bold;
+}
+.title{
+    font-weight: bold;
+}
+.icons:nth-child(3){
+    position: relative;
+}
+.icons:nth-child(3) span{
+    background-color:black;
+    width:20px;
+    height:20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    right:-0.7rem;
+    bottom:30px;
+    font-size: 15px;
+    color: white;
+    font-weight: bold;
+}
+.slider{
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 30px;
+}
+.slider img{
+    height: 600px;
+}
+.store{
+    width: 80%;
+    margin-left: 10%;
+
+    margin-top: 100px;
+    height: 50px;
+}
+.book_card{
+    height: 400px;
+}
+.stars{
+    display: flex;
+    flex-direction: row;
+    gap: 2px;
+    color:yellow;
+}
+.stars span{
+    color:black;
+}
+.book-desc{
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.filter-background{
+    width:600px;
+    height:900px;
+    position: absolute;
+   left: 0;
+    background-color: #efeef6;
+    z-index: -1;
+}
+.filter{
+position: absolute;
+
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    min-height: 650px;
+    align-items: center;
+    text-align: right;
+    justify-content: center;
+    column-gap: 30px;
+    width: 600px;
+}
+.filter li{
+    display: flex;
+    color: gray;
+    margin-bottom: 2rem;
+    cursor: pointer;
+}
+    .filter li:hover{
+        color: #6173FF;
+    }
+    .filter li.active{
+        color: black;
+        font-weight: bold;
+    }
+    .basket-modal{
+        position: fixed;
+        left: 0;
+        top: 0;
+        background: #00000050;
+        width: 100%;
+        height: 100%;
+        z-index: 999;
+        display: none;
+
+    }
+    .basket-items{
+       position: relative;
+        width:450px;
+        background-color: white;
+        height: 100%;
+
+        float: right;
+    }
+    .basket-items i{
+        position: absolute;
+        left: 0;
+        top: 0;
+        font-size: 3rem;
+        color: black;
+        cursor: pointer;
+    }
+    .basket-items h2{
+        color: black;
+        margin-top: 5rem;
+        text-align: center;
+    }
+    .basket-list {
+        list-style-type: none;
+        padding: 0 5px;
+    }
+    .basket-list li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .basket-info{
+        width: 250px;
+    }
+
+</style>
+<body>
+    <nav class="navbar" >
+    <h2 class="title">Bookshop</h2>
+        <ul class="menu">
+            <li>Books</li>
+            <li>AUDIOBOOKS</li>
+            <li>GIFT</li>
+            <li>ABOUT</li>
+        </ul>
+        <ul class="icons">
+            <li><i class="bi bi-person"></i></li>
+            <li><i class="bi bi-search"></i></li>
+            <li><i class="bi bi-bag" id="sepet"></i>
+            <span class="basket_count">2</span>
+            </li>
+        </ul>
+    </nav>
+<section class="slider">
+    <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
+        <ol class="carousel-indicators">
+            <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
+            <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
+            <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
+        </ol>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img class="d-block w-100" src="/images/slide1.png" alt="First slide">
+            </div>
+            <div class="carousel-item">
+                <img class="d-block w-100" src="/images/slide2.png" alt="Second slide">
+            </div>
+            <div class="carousel-item">
+                <img class="d-block w-100" src="/images/slide3.png" alt="Third slide">
+            </div>
+        </div>
+        <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="sr-only">Previous</span>
+        </a>
+        <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="sr-only">Next</span>
+        </a>
+    </div>
+</section>
+<section class="store mt-5">
+    <div class="filter-background">
+    <ul class="filter">
+       <li>Tümü</li>
+        <li>Roman</li>
+        <li>Kişisel gelişim</li>
+        <li>Fantastik</li>
+    </ul>
+    </div>
+    <div class="row " id="booklist">
+        <div class="col-5 offset-2 mb-5" >
+            <div class="row book_card">
+                <div class="col-6">
+                    <img src="/images/avucunuzdaki-kelebek.jpg" alt="">
+                </div>
+                <div class="col-6 ">
+                    <div class="book-detail">
+                        <span class="fs-5">Ahmet Şerif İzgören</span><br>
+                        <span class="fs-4 fw-bold">Avucunuzdaki Kelebek</span><br>
+                        <span class="stars">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <span>300 Reviews</span>
+                        </span>
+                    </div>
+                    <p class="mt-4 book-desc ">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aliquid doloremque dolores expedita in libero maiores neque nesciunt placeat, quas, ratione sed tenetur! Dolore enim eveniet itaque molestiae necessitatibus nobis possimus!</p>
+                    <div>
+                        <span>45$</span>
+
+                    </div>
+                    <button>Add Basket</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-5 mb-5" >
+            <div class="row">
+                <div class="col-6">
+                    <img src="/images/alayci-kus.jpg" alt="">
+                </div>
+                <div class="col-6 ">
+                    <div class="book-detail">
+                        <span class="fs-5">Suzanne Collins</span><br>
+                        <span class="fs-4 fw-bold">Alaycı Kuş</span><br>
+                        <span class="stars">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <span> Reviews</span>
+                        </span>
+                    </div>
+                    <p class="mt-4 book-desc ">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aliquid doloremque dolores expedita in libero maiores neque nesciunt placeat, quas, ratione sed tenetur! Dolore enim eveniet itaque molestiae necessitatibus nobis possimus!</p>
+                    <div>
+                        <span>45$</span>
+
+                    </div>
+                    <button>Add Basket</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-5 offset-2 mb-5" >
+            <div class="row book_card">
+                <div class="col-6">
+                    <img src="/images/avucunuzdaki-kelebek.jpg" alt="">
+                </div>
+                <div class="col-6 ">
+                    <div class="book-detail">
+                        <span class="fs-5">Ahmet Şerif İzgören</span><br>
+                        <span class="fs-4 fw-bold">Avucunuzdaki Kelebek</span><br>
+                        <span class="stars">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <span>300 Reviews</span>
+                        </span>
+                    </div>
+                    <p class="mt-4 book-desc ">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aliquid doloremque dolores expedita in libero maiores neque nesciunt placeat, quas, ratione sed tenetur! Dolore enim eveniet itaque molestiae necessitatibus nobis possimus!</p>
+                    <div>
+                        <span>45$</span>
+
+                    </div>
+                    <button>Add Basket</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-5 mb-5" >
+            <div class="row">
+                <div class="col-6">
+                    <img src="/images/alayci-kus.jpg" alt="">
+                </div>
+                <div class="col-6 ">
+                    <div class="book-detail">
+                        <span class="fs-5">Suzanne Collins</span><br>
+                        <span class="fs-4 fw-bold">Alaycı Kuş</span><br>
+                        <span class="stars">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <span> Reviews</span>
+                        </span>
+                    </div>
+                    <p class="mt-4 book-desc ">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aliquid doloremque dolores expedita in libero maiores neque nesciunt placeat, quas, ratione sed tenetur! Dolore enim eveniet itaque molestiae necessitatibus nobis possimus!</p>
+                    <div>
+                        <span>45$</span>
+
+                    </div>
+                    <button>Add Basket</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-5 offset-2 mb-5" >
+            <div class="row book_card">
+                <div class="col-6">
+                    <img src="/images/avucunuzdaki-kelebek.jpg" alt="">
+                </div>
+                <div class="col-6 ">
+                    <div class="book-detail">
+                        <span class="fs-5">Ahmet Şerif İzgören</span><br>
+                        <span class="fs-4 fw-bold">Avucunuzdaki Kelebek</span><br>
+                        <span class="stars">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <span>300 Reviews</span>
+                        </span>
+                    </div>
+                    <p class="mt-4 book-desc ">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aliquid doloremque dolores expedita in libero maiores neque nesciunt placeat, quas, ratione sed tenetur! Dolore enim eveniet itaque molestiae necessitatibus nobis possimus!</p>
+                    <div>
+                        <span>45$</span>
+
+                    </div>
+                    <button>Add Basket</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-5 mb-5" >
+            <div class="row">
+                <div class="col-6">
+                    <img src="/images/alayci-kus.jpg" alt="">
+                </div>
+                <div class="col-6 ">
+                    <div class="book-detail">
+                        <span class="fs-5">Suzanne Collins</span><br>
+                        <span class="fs-4 fw-bold">Alaycı Kuş</span><br>
+                        <span class="stars">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <span> Reviews</span>
+                        </span>
+                    </div>
+                    <p class="mt-4 book-desc ">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aliquid doloremque dolores expedita in libero maiores neque nesciunt placeat, quas, ratione sed tenetur! Dolore enim eveniet itaque molestiae necessitatibus nobis possimus!</p>
+                    <div>
+                        <span>45$</span>
+
+                    </div>
+                    <button>Add Basket</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-5 offset-2 mb-5" >
+            <div class="row book_card">
+                <div class="col-6">
+                    <img src="/images/avucunuzdaki-kelebek.jpg" alt="">
+                </div>
+                <div class="col-6 ">
+                    <div class="book-detail">
+                        <span class="fs-5">Ahmet Şerif İzgören</span><br>
+                        <span class="fs-4 fw-bold">Avucunuzdaki Kelebek</span><br>
+                        <span class="stars">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <span>300 Reviews</span>
+                        </span>
+                    </div>
+                    <p class="mt-4 book-desc ">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aliquid doloremque dolores expedita in libero maiores neque nesciunt placeat, quas, ratione sed tenetur! Dolore enim eveniet itaque molestiae necessitatibus nobis possimus!</p>
+                    <div>
+                        <span>45$</span>
+
+                    </div>
+                    <button>Add Basket</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-5 mb-5" >
+            <div class="row">
+                <div class="col-6">
+                    <img src="/images/alayci-kus.jpg" alt="">
+                </div>
+                <div class="col-6 ">
+                    <div class="book-detail">
+                        <span class="fs-5">Suzanne Collins</span><br>
+                        <span class="fs-4 fw-bold">Alaycı Kuş</span><br>
+                        <span class="stars">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <span> Reviews</span>
+                        </span>
+                    </div>
+                    <p class="mt-4 book-desc ">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aliquid doloremque dolores expedita in libero maiores neque nesciunt placeat, quas, ratione sed tenetur! Dolore enim eveniet itaque molestiae necessitatibus nobis possimus!</p>
+                    <div>
+                        <span>45$</span>
+
+                    </div>
+                    <button>Add Basket</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+<div class="basket-modal" id="basket-modal">
+    <div class="basket-items ">
+        <i class="bi bi-x" id="close-basket"></i>
+        <h2>Your Products</h2>
+        <ul class="basket-list">
+            <li id="basket-item">
+                <img src="/images/avucunuzdaki-kelebek.jpg" width="100" height="140" alt="">
+                <div class="basket-info">
+                    <h3>avucunuzdaki kelebek</h3>
+                    <span>45$</span><br>
+                    <span>remove</span>
+                </div>
+                <div>
+                    <span id="eksi">-</span>
+                    <span id="sayi">1</span>
+                    <span id="arti">+</span>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
+
+</body>
+
+</html>
+<script>
+    let booklist = [];
+    const closebasket = document.getElementById('close-basket')
+    const basketmodal = document.getElementById('basket-modal')
+    const sepet = document.getElementById('sepet')
+    const eksi = document.getElementById('eksi')
+    const arti = document.getElementById('arti')
+    const basketcount = document.getElementById('sayi')
+    const item = document.getElementById('basket-item')
+    const  getbooks=()=>{
+        fetch("/dom-project/tsconfig.json")
+            .then(res=>res.json())
+            .then(books =>booklist=books);
+
+    }
+    const createbookitems=()=>{
+        const booklistel = document.getElementById("booklist")
+        let booklisthtml = "";
+
+        booklist.forEach(book=>{
+            booklisthtml+=""
+        })
+        booklistel.innerHTML=booklisthtml;
+    }
+    let sayi = 1;
+
+    closebasket.addEventListener('click', () => {
+        if(basketmodal.style.display === 'block'){}
+        basketmodal.style.display = 'none';
+    })
+    sepet.addEventListener('click', () => {
+        basketmodal.style.display = 'block';
+    })
+    arti.addEventListener('click', () => {
+        sayi++;
+        basketcount.innerText = sayi;
+    })
+    eksi.addEventListener('click', () => {
+        sayi--;
+        basketcount.innerText = sayi;
+        if (sayi == 0){
+            item.innerHTML = "";
+        }
+    })
+
+
+</script>

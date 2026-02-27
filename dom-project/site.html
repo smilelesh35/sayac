@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Dark Mode Test</title>
+
+    <style>
+        body {
+            margin: 0;
+        }
+
+        .container{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-top: 15%;
+        }
+
+        .menu{
+            background: #26BBA4;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+            border-radius: 25px;
+        }
+
+        .menu h1{
+            font-size: 40px;
+        }
+
+        .menu input{
+            margin: 5px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 15px;
+        }
+
+        .menu button{
+            background-color: lightgreen;
+            margin-top: 20px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        /* DARK MODE */
+        body.dark-mode {
+            background-color: black;
+        }
+
+        body.dark-mode .menu {
+            background: white;
+        }
+
+        body.dark-mode .menu h1 {
+            color: black;
+        }
+        body.dark-mode .menu input {
+            border: solid 1px black;
+        }
+        .information {
+            background: #26BBA4;
+            padding: 5px 70px;
+            border-radius: 15px;
+
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            opacity: 0;
+            transform: translateX(10px);
+            transition: 1s;
+        }
+        .information.show{
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    </style>
+</head>
+
+<body>
+
+<button id="dark">Arkaplan Değiştir</button>
+
+<div class="container">
+    <div class="menu">
+        <h1>Sign Up</h1>
+        <input type="text" id="nametext" placeholder="Name">
+        <input type="text" id="surnametext" placeholder="Surname">
+        <button id="btn">Sign</button>
+    </div>
+</div>
+    <div id="information" class="information">
+        <p>Giriş yapıldı</p>
+    </div>
+<script>
+    const darkbtn = document.getElementById('dark');
+
+    darkbtn.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+
+    });
+
+
+    let hesaplar = JSON.parse(localStorage.getItem("hesaplar")) || [];
+    const nametext = document.getElementById('nametext');
+    const surnametext = document.getElementById('surnametext');
+    const btn = document.getElementById('btn');
+
+    btn.addEventListener('click', () => {
+        if (nametext.value.trim() === '' || surnametext.value.trim() === '') {
+            alert('Please enter your information');
+            return;
+
+        }
+        const info = document.querySelector(".information");
+       const yeniHesap = {
+            name: nametext.value,
+            surname: surnametext.value
+        };
+        hesaplar.push(yeniHesap);
+        nametext.value = '';
+        surnametext.value = '';
+        localStorage.setItem("hesaplar", JSON.stringify(hesaplar));
+
+        info.classList.add("show");
+        setTimeout(() => {
+            info.remove();
+        }, 1000);
+        showNotification("Kayıt başarılı ✅");
+    })
+</script>
+
+</body>
+</html>

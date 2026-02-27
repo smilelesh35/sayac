@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>To Do App</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 30px;
+        }
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+        li {
+            margin: 8px 0;
+        }
+        button {
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>To Do List</h2>
+<input type="text" id="filterText" placeholder="Ara">
+<input type="text" id="taskInput" placeholder="Görev yaz...">
+
+
+<button id="addBtn">Ekle</button>
+
+<ul id="taskList"></ul>
+
+
+<script>
+    const text = document.getElementById('taskInput')
+    const btn = document.getElementById('addBtn')
+    const list = document.getElementById('taskList')
+
+    let listArray = JSON.parse(localStorage.getItem("List")) || [];
+    localStorage.setItem("Liste",JSON.stringify(list))
+    btn.addEventListener('click',()=>{
+        if(text.value.trim()===''){
+            alert("input boş kalamaz")
+            return;
+        }
+        listArray.push(text.value);
+        localStorage.setItem("List",JSON.stringify(listArray));
+
+        render()
+        text.value='';
+    })
+    function render(){
+        list.innerHTML="";
+        for(let i=0;i<listArray.length;i++){
+            const li = document.createElement('li');
+            const span = document.createElement('span');
+            span.innerText= listArray[i];
+            li.appendChild(span);
+            list.appendChild(li);
+
+            const silbtn = document.createElement('button');
+            const editBtn = document.createElement('button');
+
+            silbtn.addEventListener('click',()=>{
+                listArray.splice(i,1);
+                localStorage.setItem("List",JSON.stringify(listArray));
+                render();
+            })
+            silbtn.innerHTML='Sil';
+            editBtn.innerHTML='Edit';
+            editBtn.addEventListener('click',()=>{
+                const yenideger = prompt("yeni değer giriniz")
+                if(yenideger){
+                    listArray[i] = yenideger;
+                    localStorage.setItem("List",JSON.stringify(listArray));
+                    render();
+                }
+            })
+
+            li.appendChild(silbtn);
+            li.appendChild(editBtn);
+
+
+        }
+
+
+    }
+    const filter = document.getElementById('filterText');
+    filter.addEventListener('keyup',filterfonc)
+    function filterfonc(e){
+        const filtervalue = e.target.value.toLowerCase().trim();
+        const todoliste = document.getElementById('taskList');
+        const todos = todoliste.querySelectorAll('li');
+        todos.forEach(function(todo) {
+            const text = todo.querySelector('span').innerText.toLowerCase();
+            if (text.includes(filtervalue)) {
+                todo.style.display = 'block';
+            } else {
+                todo.style.display = 'none';
+            }
+        });
+
+    }
+</script>
+
+</body>
+</html>
